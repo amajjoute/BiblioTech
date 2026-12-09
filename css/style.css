@@ -488,14 +488,8 @@
     .md\:mb-10 {
       margin-bottom: calc(var(--spacing) * 10);
     }
-    .md\:block {
-      display: block;
-    }
     .md\:flex {
       display: flex;
-    }
-    .md\:hidden {
-      display: none;
     }
     .md\:w-76 {
       width: calc(var(--spacing) * 76);
