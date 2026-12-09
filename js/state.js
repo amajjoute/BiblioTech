@@ -23,8 +23,14 @@ function updateBook(updatedBook) {
     saveBooks();
 }
 
+function deleteBook(id) {
+    books = books.filter((book) => book.id !== id);
+    
+    saveBooks();
+}
+
 function saveBooks() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
 }
 
-export {addBook, getBooks, getBookById, updateBook};
+export {addBook, getBooks, getBookById, updateBook, deleteBook};
