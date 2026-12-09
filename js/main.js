@@ -1,5 +1,5 @@
 import { renderBooks, updateForm, resetForm } from "./ui.js";
-import { addBook, getBooks, getBookById, updateBook } from "./state.js";
+import { addBook, getBooks, getBookById, updateBook, deleteBook } from "./state.js";
 import { searchBooks } from "./utils.js";
 
 const form = document.querySelector("#form");
@@ -48,20 +48,41 @@ form.addEventListener("submit", (event) => {
 booksList.addEventListener("click", (event) => {
     const editButton = event.target.closest('[data-action="edit"]');
 
-    if (!editButton) {
+    if (editButton) {
+        const row = editButton.closest("[data-book-id]");
+        const book = getBookById(row.dataset.bookId);
+
+        if (!book) {
+            return;
+        }
+
+        editingBookId = book.id;
+        updateForm(form, book);
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
     }
 
-    const row = editButton.closest("[data-book-id]");
+    const deleteButton = event.target.closest('[data-action="delete"]');
+
+    if (!deleteButton) {
+        return;
+    }
+
+    const row = deleteButton.closest("[data-book-id]");
     const book = getBookById(row.dataset.bookId);
 
-    if (!book) {
+    if (!book || !window.confirm(`Supprimer « ${book.title} » ?`)) {
         return;
     }
 
-    editingBookId = book.id;
-    updateForm(form, book);
-    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    deleteBook(book.id);
+
+    if (editingBookId === book.id) {
+        editingBookId = null;
+        resetForm(form);
+    }
+
+    updateBooksList();
 });
 
 searchInput.addEventListener("input", updateBooksList);
